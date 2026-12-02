@@ -5,7 +5,7 @@ use data_digger;
 CREATE TABLE IF NOT EXISTS Customers(
    CustomerID INT AUTO_INCREMENT PRIMARY KEY,
    Name VARCHAR(30) NOT NULL,
-   Email VARCHAR(30) NOT NULL,
+   Email VARCHAR(50) NOT NULL,
    Address VARCHAR(30) NOT NULL
 );
 
@@ -28,7 +28,7 @@ SELECT * FROM Customers;
 
 SELECT * FROM Customers WHERE Name = 'Alice Dave';
 
-DELETE FROM Customers WHERE CustomerID=107;
+DELETE FROM Customers WHERE CustomerID=10;
 
 
 CREATE TABLE IF NOT EXISTS Orders(
@@ -49,14 +49,14 @@ VALUES
 (106,'2026-11-18', 6, 5600.00),
 (107,'2026-10-20', 7, 2750.25),
 (108,'2026-11-22', 8, 1800.00),
-(109,'2026-10-25', 9, 3900.50),
-(110,'2026-10-28', 10, 6200.00);
+(109,'2026-10-25', 9, 3900.50);
+
 
 SELECT * FROM Orders;
 
 UPDATE Orders SET TotalAmount=4010.00 WHERE OrderID=103;
 
-DELETE FROM Orders WHERE OrderID=105;
+DELETE FROM Orders WHERE OrderID=109;
 
 SELECT * FROM Orders WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30';
 
@@ -78,9 +78,8 @@ INSERT INTO Products (ProductName, Price, Stock) VALUES
 ('Monitor', 12000.00, 15),
 ('Headphones', 1800.00, 30),
 ('Printer', 8500.00, 8),
-('Tablet', 18000.00, 12),
-('USB Drive', 500.00, 60),
-('Webcam', 2200.00, 0);
+('Tablet', 18000.00, 0);
+
 
 SELECT * FROM Products ORDER BY Price DESC;
 
@@ -99,9 +98,10 @@ CREATE TABLE Fields(
    ProductID INT,
    Quantity INT,
    SubTotal DECIMAL (10,2),
-   FOREIGN key (OrderID) REFERENCES Orders(OrderID),
-   FOREIGN key(ProductID) REFERENCES Products(ProductID)  
-);
+   FOREIGN key (OrderID) REFERENCES Orders(OrderID) ON DELETE CASCADE,
+   FOREIGN key(ProductID) REFERENCES Products(ProductID) ON DELETE CASCADE );   
+
+   
 
 INSERT INTO Fields (OrderID, ProductID, Quantity, SubTotal)
 VALUES
@@ -111,10 +111,7 @@ VALUES
 (104, 4, 2, 750.00),
 (105, 5, 5, 1250.00),
 (106, 6, 1, 600.00),
-(107, 7, 4, 1600.00),
-(108, 8, 2, 450.00),
-(109, 9, 3, 1050.00),
-(110, 10, 1, 350.00);
+(107, 7, 4, 1600.00);
 
 SELECT * FROM Fields;
 
@@ -123,5 +120,3 @@ SELECT SUM(SubTotal) AS Total_Revenue FROM Fields;
 SELECT ProductID, MAX(Quantity) AS most_Order  FROM Fields  GROUP BY ProductID LIMIT 3;
 
 SELECT ProductID, COUNT(Quantity) AS most_Order  FROM Fields  GROUP BY ProductID LIMIT 3;
-
-
