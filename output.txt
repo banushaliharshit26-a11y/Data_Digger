@@ -1,0 +1,307 @@
+mysql> CREATE DATABASE IF NOT EXISTS data_digger;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use data_digger;
+Database changed
+mysql> CREATE TABLE IF NOT EXISTS Customers(
+    ->    CustomerID INT AUTO_INCREMENT PRIMARY KEY,
+    ->    Name VARCHAR(30) NOT NULL,
+    ->    Email VARCHAR(30) NOT NULL,
+    ->    Address VARCHAR(30) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO Customers (Name, Email, Address)
+    -> VALUES
+    -> ('Rahul Sharma', 'rahul@gmail.com', 'Ahmedabad'),
+    -> ('Priya Patel', 'priya@gmail.com', 'Surat'),
+    -> ('Amit Shah', 'amit@gmail.com', 'Vadodara'),
+    -> ('Neha Verma', 'neha@gmail.com', 'Rajkot'),
+    -> ('Karan Mehta', 'karan@gmail.com', 'Gandhinagar'),
+    -> ('Sneha Joshi', 'sneha@gmail.com', 'Mumbai'),
+    -> ('Rohan Desai', 'rohan@gmail.com', 'Pune'),
+    -> ('Anjali Singh', 'anjali@gmail.com', 'Delhi'),
+    -> ('Vikas Gupta', 'vikas@gmail.com', 'Jaipur'),
+    -> ('Alice Dave', 'pooja@gmail.com', 'Anand');
+Query OK, 10 rows affected (0.03 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> UPDATE Customers SET Address = 'vapi' WHERE CustomerID = 2;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM Customers;
++------------+--------------+------------------+-------------+
+| CustomerID | Name         | Email            | Address     |
++------------+--------------+------------------+-------------+
+|          1 | Rahul Sharma | rahul@gmail.com  | Ahmedabad   |
+|          2 | Priya Patel  | priya@gmail.com  | vapi        |
+|          3 | Amit Shah    | amit@gmail.com   | Vadodara    |
+|          4 | Neha Verma   | neha@gmail.com   | Rajkot      |
+|          5 | Karan Mehta  | karan@gmail.com  | Gandhinagar |
+|          6 | Sneha Joshi  | sneha@gmail.com  | Mumbai      |
+|          7 | Rohan Desai  | rohan@gmail.com  | Pune        |
+|          8 | Anjali Singh | anjali@gmail.com | Delhi       |
+|          9 | Vikas Gupta  | vikas@gmail.com  | Jaipur      |
+|         10 | Alice Dave   | pooja@gmail.com  | Anand       |
++------------+--------------+------------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Customers WHERE Name = 'Alice Dave';
++------------+------------+-----------------+---------+
+| CustomerID | Name       | Email           | Address |
++------------+------------+-----------------+---------+
+|         10 | Alice Dave | pooja@gmail.com | Anand   |
++------------+------------+-----------------+---------+
+1 row in set (0.00 sec)
+
+mysql> DELETE FROM Customers WHERE CustomerID=107;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> CREATE TABLE IF NOT EXISTS Orders(
+    ->    OrderID INT AUTO_INCREMENT PRIMARY KEY,
+    ->    OrderDate DATE,
+    ->    CustomerID INT,
+    ->    TotalAmount DECIMAL(10,2),
+    ->    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Orders (OrderID ,OrderDate, CustomerID, TotalAmount)
+    -> VALUES
+    -> (101,'2026-11-05', 1, 2500.00),
+    -> (102,'2026-11-08', 2, 1500.50),
+    -> (103,'2026-11-10', 3, 3200.00),
+    -> (104,'2026-11-12', 4, 4500.75),
+    -> (105,'2026-11-15', 5, 1200.00),
+    -> (106,'2026-11-18', 6, 5600.00),
+    -> (107,'2026-10-20', 7, 2750.25),
+    -> (108,'2026-11-22', 8, 1800.00),
+    -> (109,'2026-10-25', 9, 3900.50),
+    -> (110,'2026-10-28', 10, 6200.00);
+Query OK, 10 rows affected (0.03 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Orders;
++---------+------------+------------+-------------+
+| OrderID | OrderDate  | CustomerID | TotalAmount |
++---------+------------+------------+-------------+
+|     101 | 2026-11-05 |          1 |     2500.00 |
+|     102 | 2026-11-08 |          2 |     1500.50 |
+|     103 | 2026-11-10 |          3 |     3200.00 |
+|     104 | 2026-11-12 |          4 |     4500.75 |
+|     105 | 2026-11-15 |          5 |     1200.00 |
+|     106 | 2026-11-18 |          6 |     5600.00 |
+|     107 | 2026-10-20 |          7 |     2750.25 |
+|     108 | 2026-11-22 |          8 |     1800.00 |
+|     109 | 2026-10-25 |          9 |     3900.50 |
+|     110 | 2026-10-28 |         10 |     6200.00 |
++---------+------------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE Orders SET TotalAmount=4010.00 WHERE OrderID=103;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> DELETE FROM Orders WHERE OrderID=105;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SELECT * FROM Orders WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30';
++---------+------------+------------+-------------+
+| OrderID | OrderDate  | CustomerID | TotalAmount |
++---------+------------+------------+-------------+
+|     101 | 2026-11-05 |          1 |     2500.00 |
+|     102 | 2026-11-08 |          2 |     1500.50 |
+|     103 | 2026-11-10 |          3 |     4010.00 |
+|     104 | 2026-11-12 |          4 |     4500.75 |
+|     106 | 2026-11-18 |          6 |     5600.00 |
+|     108 | 2026-11-22 |          8 |     1800.00 |
++---------+------------+------------+-------------+
+6 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> SELECT MAX(TotalAmount) AS MaximumAmount FROM Orders;
++---------------+
+| MaximumAmount |
++---------------+
+|       6200.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT MIN(TotalAmount) AS MinimumPrice  FROM Orders;
++--------------+
+| MinimumPrice |
++--------------+
+|      1500.50 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT AVG(TotalAmount) AS AverageAmount FROM Orders;
++---------------+
+| AverageAmount |
++---------------+
+|   3640.222222 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> CREATE TABLE Products (
+    ->    ProductID INT AUTO_INCREMENT PRIMARY KEY,
+    ->    ProductName VARCHAR(25) NOT NULL,
+    ->    Price DECIMAL(10,2) NOT NULL,
+    ->    Stock INT NOT NULL
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> INSERT INTO Products (ProductName, Price, Stock) VALUES
+    -> ('Laptop', 55000.00, 10),
+    -> ('Smartphone', 25000.00, 20),
+    -> ('Keyboard', 1200.00, 35),
+    -> ('Mouse', 600.00, 50),
+    -> ('Monitor', 12000.00, 15),
+    -> ('Headphones', 1800.00, 30),
+    -> ('Printer', 8500.00, 8),
+    -> ('Tablet', 18000.00, 12),
+    -> ('USB Drive', 500.00, 60),
+    -> ('Webcam', 2200.00, 0);
+Query OK, 10 rows affected (0.03 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Products ORDER BY Price DESC;
++-----------+-------------+----------+-------+
+| ProductID | ProductName | Price    | Stock |
++-----------+-------------+----------+-------+
+|         1 | Laptop      | 55000.00 |    10 |
+|         2 | Smartphone  | 25000.00 |    20 |
+|         8 | Tablet      | 18000.00 |    12 |
+|         5 | Monitor     | 12000.00 |    15 |
+|         7 | Printer     |  8500.00 |     8 |
+|        10 | Webcam      |  2200.00 |     0 |
+|         6 | Headphones  |  1800.00 |    30 |
+|         3 | Keyboard    |  1200.00 |    35 |
+|         4 | Mouse       |   600.00 |    50 |
+|         9 | USB Drive   |   500.00 |    60 |
++-----------+-------------+----------+-------+
+10 rows in set (0.00 sec)
+
+mysql> UPDATE Products SET Price=800.00 WHERE ProductName = 'Mouse';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> DELETE FROM Products WHERE Stock=0;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SELECT * FROM Products WHERE  Price BETWEEN 500 AND 2000;
++-----------+-------------+---------+-------+
+| ProductID | ProductName | Price   | Stock |
++-----------+-------------+---------+-------+
+|         3 | Keyboard    | 1200.00 |    35 |
+|         4 | Mouse       |  800.00 |    50 |
+|         6 | Headphones  | 1800.00 |    30 |
+|         9 | USB Drive   |  500.00 |    60 |
++-----------+-------------+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT ProductName, MAX(Price) AS MaximumPrice FROM Products GROUP BY ProductName ;
++-------------+--------------+
+| ProductName | MaximumPrice |
++-------------+--------------+
+| Laptop      |     55000.00 |
+| Smartphone  |     25000.00 |
+| Keyboard    |      1200.00 |
+| Mouse       |       800.00 |
+| Monitor     |     12000.00 |
+| Headphones  |      1800.00 |
+| Printer     |      8500.00 |
+| Tablet      |     18000.00 |
+| USB Drive   |       500.00 |
++-------------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT ProductName, min(Price) AS MinimumPrice  FROM Products GROUP BY ProductName ;
++-------------+--------------+
+| ProductName | MinimumPrice |
++-------------+--------------+
+| Laptop      |     55000.00 |
+| Smartphone  |     25000.00 |
+| Keyboard    |      1200.00 |
+| Mouse       |       800.00 |
+| Monitor     |     12000.00 |
+| Headphones  |      1800.00 |
+| Printer     |      8500.00 |
+| Tablet      |     18000.00 |
+| USB Drive   |       500.00 |
++-------------+--------------+
+9 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Fields(
+    ->    OrderDetailID INT AUTO_INCREMENT PRIMARY KEY,
+    ->    OrderID Int,
+    ->    ProductID INT,
+    ->    Quantity INT,
+    ->    SubTotal DECIMAL (10,2),
+    ->    FOREIGN key (OrderID) REFERENCES Orders(OrderID),
+    ->    FOREIGN key(ProductID) REFERENCES Products(ProductID)      
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO Fields (OrderID, ProductID, Quantity, SubTotal)
+    -> VALUES
+    -> (101, 1, 2, 500.00),
+    -> (102, 2, 1, 250.00),
+    -> (103, 3, 3, 900.00),
+    -> (104, 4, 2, 750.00),
+    -> (105, 5, 5, 1250.00),
+    -> (106, 6, 1, 600.00),
+    -> (107, 7, 4, 1600.00),
+    -> (108, 8, 2, 450.00),
+    -> (109, 9, 3, 1050.00),
+    -> (110, 10, 1, 350.00);
+Query OK, 10 rows affected (0.03 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Fields;
++---------------+---------+-----------+----------+----------+
+| OrderDetailID | OrderID | ProductID | Quantity | SubTotal |
++---------------+---------+-----------+----------+----------+
+|             1 |     101 |         1 |        2 |   500.00 |
+|             2 |     102 |         2 |        1 |   250.00 |
+|             3 |     103 |         3 |        3 |   900.00 |
+|             4 |     104 |         4 |        2 |   750.00 |
+|             5 |     105 |         5 |        5 |  1250.00 |
+|             6 |     106 |         6 |        1 |   600.00 |
+|             7 |     107 |         7 |        4 |  1600.00 |
+|             8 |     108 |         8 |        2 |   450.00 |
+|             9 |     109 |         9 |        3 |  1050.00 |
+|            10 |     110 |        10 |        1 |   350.00 |
++---------------+---------+-----------+----------+----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT SUM(SubTotal) AS Total_Revenue FROM Fields;
++---------------+
+| Total_Revenue |
++---------------+
+|       7700.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT ProductID, MAX(Quantity) AS most_Order  FROM Fields  GROUP BY ProductID LIMIT 3;
++-----------+------------+
+| ProductID | most_Order |
++-----------+------------+
+|         1 |          2 |
+|         2 |          1 |
+|         3 |          3 |
++-----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT ProductID, COUNT(Quantity) AS most_Order  FROM Fields  GROUP BY ProductID LIMIT 3;
++-----------+------------+
+| ProductID | most_Order |
++-----------+------------+
+|         1 |          1 |
+|         2 |          1 |
+|         3 |          1 |
++-----------+------------+
+3 rows in set (0.00 sec)
+
