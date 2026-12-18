@@ -136,7 +136,7 @@ Data-Digger/
 │
 ├── README.md
 ├── output.txt
-└── data_digger.sql
+└── main.sql
 ```
 
 ## 🚀 How to Run the Project
